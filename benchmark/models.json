@@ -1,0 +1,49 @@
+{
+  "vendors": {
+    "anthropic": {
+      "pin": null,
+      "order": null
+    },
+    "openai": {
+      "pin": null,
+      "order": null
+    },
+    "google": {
+      "pin": null,
+      "order": null
+    },
+    "deepseek": {
+      "pin": null,
+      "order": null
+    }
+  },
+  "window_days": 120,
+  "price_tier": 0.5,
+  "last_picked": {
+    "fetched_at": "2026-12-01 19:07:30 -0300",
+    "models": {
+      "anthropic": "anthropic/claude-fable-5.2",
+      "openai": "openai/gpt-6.2-astra",
+      "google": "google/gemini-4-neon",
+      "deepseek": "deepseek/deepseek-v4-pro-0813"
+    },
+    "order": {
+      "anthropic": [
+        "anthropic",
+        "azure"
+      ],
+      "openai": [
+        "openai",
+        "amazon-bedrock"
+      ],
+      "google": [
+        "google-ai-studio",
+        "google-vertex"
+      ],
+      "deepseek": [
+        "deepseek",
+        "alibaba"
+      ]
+    }
+  }
+}

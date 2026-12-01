@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<case id="codebase-followups" title="Long codebase context with follow-up questions" label="FICTIONAL: made-up code">
+  <system>You are a code reviewer. Answer questions about the Tidemark code below using only that code. Answer in one or two short sentences and name the file.</system>
+  <context><![CDATA[
+=== FILE: tidemark/__init__.py ===
+"""Tidemark: a tiny fictional job scheduler used as a benchmark fixture."""
+__version__ = "0.4.2"
+DEFAULT_TICK_SECONDS = 5
+MAX_RETRIES = 4
+
+=== FILE: tidemark/config.py ===
+import os
+from dataclasses import dataclass, field
+
+from . import DEFAULT_TICK_SECONDS, MAX_RETRIES
+
+
+@dataclass
+class Config:
+    """Runtime settings. Values come from env vars that start with TIDEMARK_."""
+
+    tick_seconds: int = DEFAULT_TICK_SECONDS
+    max_retries: int = MAX_RETRIES
+    db_path: str = "tidemark.db"
+    worker_count: int = 2
+    lease_seconds: int = 60
+    backoff_base: float = 2.0
+    backoff_cap_seconds: int = 300
+    queues: list = field(default_factory=lambda: ["default"])
+
+    @classmethod
+    def from_env(cls) -> "Config":
+        cfg = cls()
+        cfg.tick_seconds = int(os.getenv("TIDEMARK_TICK", cfg.tick_seconds))
+        cfg.max_retries = int(os.getenv("TIDEMARK_RETRIES", cfg.max_retries))
+        cfg.db_path = os.getenv("TIDEMARK_DB", cfg.db_path)
+        cfg.worker_count = int(os.getenv("TIDEMARK_WORKERS", cfg.worker_count))
+        cfg.lease_seconds = int(os.getenv("TIDEMARK_LEASE", cfg.lease_seconds))
+        queues = os.getenv("TIDEMARK_QUEUES")
+        if queues:
+            cfg.queues = [q.strip() for q in queues.split(",") if q.strip()]
+        if cfg.worker_count < 1:
+            raise ValueError("TIDEMARK_WORKERS must be at least 1")
+        if cfg.lease_seconds < cfg.tick_seconds * 2:
+            raise ValueError("lease must be at least two ticks long")
+        return cfg
+
+=== FILE: tidemark/store.py ===
+import json
+import sqlite3
+import time
+from typing import Optional
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS jobs (
+    id TEXT PRIMARY KEY,
+    queue TEXT NOT NULL,
+    name TEXT NOT NULL,
+    payload TEXT NOT NULL,
+    state TEXT NOT NULL,            -- queued, leased, done, failed, dead
+    run_at REAL NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    lease_until REAL,
+    last_error TEXT,
+    created_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS jobs_ready ON jobs (queue, state, run_at);
+"""
+
+
+class Store:
+    def __init__(self, path: str):
+        self.db = sqlite3.connect(path, isolation_level=None, timeout=10)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript(SCHEMA)
+
+    def add(self, job_id: str, queue: str, name: str, payload: dict, run_at: Optional[float] = None) -> None:
+        now = time.time()
+        self.db.execute(
+            "INSERT INTO jobs (id, queue, name, payload, state, run_at, created_at) VALUES (?,?,?,?,?,?,?)",
+            (job_id, queue, name, json.dumps(payload), "queued", run_at or now, now),
+        )
+
+    def lease_next(self, queue: str, lease_seconds: int) -> Optional[sqlite3.Row]:
+        """Atomically take the oldest ready job. Expired leases are taken again."""
+        now = time.time()
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            row = self.db.execute(
+                "SELECT * FROM jobs WHERE queue = ? AND run_at <= ? AND "
+                "(state = 'queued' OR (state = 'leased' AND lease_until < ?)) "
+                "ORDER BY run_at ASC LIMIT 1",
+                (queue, now, now),
+            ).fetchone()
+            if row is None:
+                self.db.execute("COMMIT")
+                return None
+            self.db.execute(
+                "UPDATE jobs SET state = 'leased', lease_until = ?, attempts = attempts + 1 WHERE id = ?",
+                (now + lease_seconds, row["id"]),
+            )
+            self.db.execute("COMMIT")
+            return row
+        except Exception:
+            self.db.execute("ROLLBACK")
+            raise
+
+    def finish(self, job_id: str) -> None:
+        self.db.execute("UPDATE jobs SET state = 'done', lease_until = NULL WHERE id = ?", (job_id,))
+
+    def fail(self, job_id: str, error: str, retry_at: Optional[float]) -> None:
+        """retry_at None means the job is out of retries and becomes dead."""
+        if retry_at is None:
+            self.db.execute("UPDATE jobs SET state = 'dead', last_error = ?, lease_until = NULL WHERE id = ?", (error, job_id))
+        else:
+            self.db.execute(
+                "UPDATE jobs SET state = 'queued', run_at = ?, last_error = ?, lease_until = NULL WHERE id = ?",
+                (retry_at, error, job_id),
+            )
+
+    def counts(self) -> dict:
+        rows = self.db.execute("SELECT state, COUNT(*) AS n FROM jobs GROUP BY state").fetchall()
+        return {r["state"]: r["n"] for r in rows}
+
+=== FILE: tidemark/backoff.py ===
+import random
+
+
+def delay_seconds(attempt: int, base: float, cap: int, jitter: bool = True) -> float:
+    """Exponential backoff: base ** attempt, capped, with up to 20 percent random jitter."""
+    raw = min(cap, base ** attempt)
+    if not jitter:
+        return raw
+    return raw * (1 + random.uniform(-0.2, 0.2))
+
+
+def next_retry_at(now: float, attempts: int, max_retries: int, base: float, cap: int):
+    """Return the time of the next try, or None if the job has used all retries."""
+    if attempts > max_retries:
+        return None
+    return now + delay_seconds(attempts, base, cap)
+
+=== FILE: tidemark/registry.py ===
+from typing import Callable, Dict
+
+_HANDLERS: Dict[str, Callable] = {}
+
+
+def job(name: str):
+    """Decorator that registers a handler under a job name."""
+
+    def wrap(fn: Callable) -> Callable:
+        if name in _HANDLERS:
+            raise KeyError(f"job name already registered: {name}")
+        _HANDLERS[name] = fn
+        return fn
+
+    return wrap
+
+
+def get(name: str) -> Callable:
+    try:
+        return _HANDLERS[name]
+    except KeyError:
+        raise LookupError(f"no handler for job: {name}") from None
+
+
+def names() -> list:
+    return sorted(_HANDLERS)
+
+=== FILE: tidemark/worker.py ===
+import json
+import logging
+import threading
+import time
+import traceback
+
+from . import registry
+from .backoff import next_retry_at
+from .config import Config
+from .store import Store
+
+log = logging.getLogger("tidemark.worker")
+
+
+class Worker(threading.Thread):
+    """One worker thread. It polls its queues in order and runs one job at a time."""
+
+    def __init__(self, cfg: Config, name: str):
+        super().__init__(name=name, daemon=True)
+        self.cfg = cfg
+        self.stop_flag = threading.Event()
+        self.store = Store(cfg.db_path)  # each thread owns its connection
+
+    def run(self) -> None:
+        while not self.stop_flag.is_set():
+            did_work = False
+            for queue in self.cfg.queues:
+                row = self.store.lease_next(queue, self.cfg.lease_seconds)
+                if row is not None:
+                    self._run_one(row)
+                    did_work = True
+                    break
+            if not did_work:
+                self.stop_flag.wait(self.cfg.tick_seconds)
+
+    def _run_one(self, row) -> None:
+        try:
+            handler = registry.get(row["name"])
+            handler(**json.loads(row["payload"]))
+            self.store.finish(row["id"])
+            log.info("job %s done after %s attempt(s)", row["id"], row["attempts"] + 1)
+        except LookupError as err:
+            # An unknown job name never succeeds, so it goes straight to dead.
+            self.store.fail(row["id"], str(err), None)
+        except Exception:
+            retry_at = next_retry_at(
+                time.time(), row["attempts"] + 1, self.cfg.max_retries,
+                self.cfg.backoff_base, self.cfg.backoff_cap_seconds,
+            )
+            self.store.fail(row["id"], traceback.format_exc(limit=3), retry_at)
+            log.warning("job %s failed, retry at %s", row["id"], retry_at)
+
+    def stop(self) -> None:
+        self.stop_flag.set()
+
+=== FILE: tidemark/scheduler.py ===
+import time
+from datetime import datetime, timedelta, timezone
+
+from .store import Store
+
+
+def parse_every(text: str) -> timedelta:
+    """Parse '30s', '15m', '2h' or '1d' into a timedelta."""
+    units = {"s": "seconds", "m": "minutes", "h": "hours", "d": "days"}
+    if not text or text[-1] not in units:
+        raise ValueError(f"bad interval: {text!r}")
+    return timedelta(**{units[text[-1]]: int(text[:-1])})
+
+
+class Recurring:
+    """Re-enqueues a job every interval. State lives only in memory."""
+
+    def __init__(self, store: Store, queue: str, name: str, every: str, payload=None):
+        self.store, self.queue, self.name = store, queue, name
+        self.interval = parse_every(every)
+        self.payload = payload or {}
+        self.next_at = datetime.now(timezone.utc)
+
+    def tick(self) -> bool:
+        now = datetime.now(timezone.utc)
+        if now < self.next_at:
+            return False
+        job_id = f"{self.name}-{int(now.timestamp())}"
+        self.store.add(job_id, self.queue, self.name, self.payload, run_at=now.timestamp())
+        self.next_at = now + self.interval
+        return True
+
+=== FILE: tidemark/cli.py ===
+import argparse
+import json
+import logging
+import signal
+import sys
+import uuid
+
+from . import __version__, registry
+from .config import Config
+from .store import Store
+from .worker import Worker
+
+
+def cmd_run(cfg: Config) -> int:
+    workers = [Worker(cfg, f"worker-{i}") for i in range(cfg.worker_count)]
+    for w in workers:
+        w.start()
+    stop = {"now": False}
+    signal.signal(signal.SIGINT, lambda *_: stop.update(now=True))
+    signal.signal(signal.SIGTERM, lambda *_: stop.update(now=True))
+    while not stop["now"]:
+        signal.pause()
+    for w in workers:
+        w.stop()
+    for w in workers:
+        w.join(timeout=cfg.tick_seconds * 2)
+    return 0
+
+
+def cmd_add(cfg: Config, name: str, queue: str, payload: str) -> int:
+    store = Store(cfg.db_path)
+    job_id = uuid.uuid4().hex[:12]
+    store.add(job_id, queue, name, json.loads(payload))
+    print(job_id)
+    return 0
+
+
+def cmd_status(cfg: Config) -> int:
+    counts = Store(cfg.db_path).counts()
+    for state in ("queued", "leased", "done", "failed", "dead"):
+        print(f"{state:8} {counts.get(state, 0)}")
+    return 0
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="tidemark")
+    parser.add_argument("--version", action="version", version=__version__)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("run")
+    add = sub.add_parser("add")
+    add.add_argument("name")
+    add.add_argument("--queue", default="default")
+    add.add_argument("--payload", default="{}")
+    sub.add_parser("status")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO)
+    cfg = Config.from_env()
+    if args.cmd == "run":
+        return cmd_run(cfg)
+    if args.cmd == "add":
+        return cmd_add(cfg, args.name, args.queue, args.payload)
+    return cmd_status(cfg)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+=== FILE: tests/test_backoff.py ===
+from tidemark.backoff import delay_seconds, next_retry_at
+
+
+def test_delay_grows_and_caps():
+    assert delay_seconds(1, 2.0, 300, jitter=False) == 2.0
+    assert delay_seconds(3, 2.0, 300, jitter=False) == 8.0
+    assert delay_seconds(20, 2.0, 300, jitter=False) == 300
+
+
+def test_gives_up_after_max_retries():
+    assert next_retry_at(100.0, 5, 4, 2.0, 300) is None
+    assert next_retry_at(100.0, 4, 4, 2.0, 300) is not None
+
+=== FILE: README.md ===
+# Tidemark (fictional)
+
+A tiny job scheduler for one machine. Jobs live in SQLite. Workers are threads.
+
+Run `TIDEMARK_WORKERS=4 python -m tidemark.cli run` to start workers,
+`python -m tidemark.cli add send_report --payload '{"to": "ops"}'` to add a job,
+and `python -m tidemark.cli status` to see counts.
+
+Known limits: recurring jobs keep their schedule only in memory, so a restart
+resets them. There is no priority field. Jobs with the same run_at are taken in
+the order SQLite returns them.
+
+=== FILE: tidemark/metrics.py ===
+import threading
+import time
+from collections import defaultdict
+
+
+class Metrics:
+    """In-process counters and a simple latency summary. Not shared between processes."""
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._counts = defaultdict(int)
+        self._latency = defaultdict(list)
+
+    def incr(self, key: str, amount: int = 1) -> None:
+        with self._lock:
+            self._counts[key] += amount
+
+    def observe(self, key: str, seconds: float) -> None:
+        with self._lock:
+            samples = self._latency[key]
+            samples.append(seconds)
+            if len(samples) > 1000:
+                del samples[: len(samples) - 1000]  # keep the newest 1000
+
+    def timer(self, key: str):
+        metrics = self
+
+        class _Timer:
+            def __enter__(self):
+                self.start = time.perf_counter()
+                return self
+
+            def __exit__(self, *exc):
+                metrics.observe(key, time.perf_counter() - self.start)
+                return False
+
+        return _Timer()
+
+    def snapshot(self) -> dict:
+        with self._lock:
+            out = {"counts": dict(self._counts), "latency": {}}
+            for key, samples in self._latency.items():
+                ordered = sorted(samples)
+                out["latency"][key] = {
+                    "n": len(ordered),
+                    "p50": ordered[len(ordered) // 2],
+                    "p95": ordered[min(len(ordered) - 1, int(len(ordered) * 0.95))],
+                }
+            return out
+
+=== FILE: tidemark/retention.py ===
+import time
+
+from .store import Store
+
+KEEP_DONE_SECONDS = 7 * 24 * 3600
+KEEP_DEAD_SECONDS = 30 * 24 * 3600
+
+
+def purge(store: Store, now: float = None) -> dict:
+    """Delete old finished jobs. Dead jobs are kept longer so people can inspect them."""
+    now = now or time.time()
+    done = store.db.execute(
+        "DELETE FROM jobs WHERE state = 'done' AND created_at < ?", (now - KEEP_DONE_SECONDS,)
+    ).rowcount
+    dead = store.db.execute(
+        "DELETE FROM jobs WHERE state = 'dead' AND created_at < ?", (now - KEEP_DEAD_SECONDS,)
+    ).rowcount
+    return {"done": done, "dead": dead}
+
+
+def requeue_dead(store: Store, job_id: str) -> bool:
+    """Put one dead job back in the queue with its attempts reset to zero."""
+    cur = store.db.execute(
+        "UPDATE jobs SET state = 'queued', attempts = 0, run_at = ?, last_error = NULL "
+        "WHERE id = ? AND state = 'dead'",
+        (time.time(), job_id),
+    )
+    return cur.rowcount == 1
+
+=== FILE: tidemark/hooks.py ===
+from typing import Callable, List
+
+_ON_FAIL: List[Callable] = []
+_ON_DEAD: List[Callable] = []
+
+
+def on_fail(fn: Callable) -> Callable:
+    """Register a function called with (job_id, error_text) after every failed attempt."""
+    _ON_FAIL.append(fn)
+    return fn
+
+
+def on_dead(fn: Callable) -> Callable:
+    """Register a function called with (job_id, error_text) when a job becomes dead."""
+    _ON_DEAD.append(fn)
+    return fn
+
+
+def fire(kind: str, job_id: str, error: str) -> None:
+    targets = _ON_FAIL if kind == "fail" else _ON_DEAD
+    for fn in targets:
+        try:
+            fn(job_id, error)
+        except Exception:
+            pass  # a broken hook must never break a worker
+
+=== FILE: tidemark/health.py ===
+import time
+
+from .store import Store
+
+
+def check(store: Store, max_lag_seconds: int = 120) -> dict:
+    """Report if the queue is healthy: no job has waited longer than max_lag_seconds."""
+    now = time.time()
+    row = store.db.execute(
+        "SELECT MIN(run_at) AS oldest FROM jobs WHERE state = 'queued' AND run_at <= ?", (now,)
+    ).fetchone()
+    lag = 0.0 if row["oldest"] is None else now - row["oldest"]
+    stuck = store.db.execute(
+        "SELECT COUNT(*) AS n FROM jobs WHERE state = 'leased' AND lease_until < ?", (now,)
+    ).fetchone()["n"]
+    return {"ok": lag <= max_lag_seconds and stuck == 0, "lag_seconds": round(lag, 1), "expired_leases": stuck}
+
+=== FILE: tests/test_store.py ===
+import time
+
+from tidemark.store import Store
+
+
+def make(tmp_path):
+    return Store(str(tmp_path / "t.db"))
+
+
+def test_lease_takes_oldest_ready_job(tmp_path):
+    store = make(tmp_path)
+    store.add("a", "default", "x", {}, run_at=time.time() - 10)
+    store.add("b", "default", "x", {}, run_at=time.time() - 5)
+    assert store.lease_next("default", 60)["id"] == "a"
+    assert store.lease_next("default", 60)["id"] == "b"
+    assert store.lease_next("default", 60) is None
+
+
+def test_expired_lease_is_taken_again(tmp_path):
+    store = make(tmp_path)
+    store.add("a", "default", "x", {}, run_at=time.time() - 10)
+    store.lease_next("default", -1)  # lease already expired
+    again = store.lease_next("default", 60)
+    assert again["id"] == "a"
+    assert store.counts() == {"leased": 1}
+
+
+def test_fail_with_none_marks_dead(tmp_path):
+    store = make(tmp_path)
+    store.add("a", "default", "x", {})
+    store.fail("a", "boom", None)
+    assert store.counts() == {"dead": 1}
+
+=== FILE: tests/test_worker.py ===
+import time
+
+from tidemark import registry
+from tidemark.config import Config
+from tidemark.store import Store
+from tidemark.worker import Worker
+
+
+def test_worker_runs_registered_job(tmp_path):
+    seen = []
+    registry.job("collect")(lambda value: seen.append(value))
+    cfg = Config(db_path=str(tmp_path / "w.db"), tick_seconds=1, lease_seconds=5)
+    Store(cfg.db_path).add("j1", "default", "collect", {"value": 7})
+    worker = Worker(cfg, "t")
+    worker.start()
+    time.sleep(1.5)
+    worker.stop()
+    assert seen == [7]
+    assert Store(cfg.db_path).counts() == {"done": 1}
+
+=== FILE: CHANGELOG.md ===
+# Changelog (fictional)
+
+## 0.4.2
+- Fix: expired leases were taken again without raising the attempt counter.
+- Change: worker threads now own their SQLite connection.
+
+## 0.4.1
+- Add: tidemark.health.check for simple monitoring.
+- Add: tidemark.retention.requeue_dead.
+
+## 0.4.0
+- Add: Recurring jobs in tidemark.scheduler (in memory only).
+- Add: on_fail and on_dead hooks. Hooks are not wired into the worker yet.
+- Change: backoff now has 20 percent jitter.
+
+## 0.3.0
+- Add: queues. A worker polls its queues in the order given in TIDEMARK_QUEUES.
+- Remove: the old file based queue.
+
+## 0.2.0
+- Add: SQLite store with leases.
+]]></context>
+  <questions>
+    <q>Which environment variable sets the number of worker threads, and what happens if it is set to 0?</q>
+    <q>A job fails with a normal exception on its first attempt. What happens to it next, and when does it run again?</q>
+    <q>Following on from that: when does a job become 'dead', and is there any other way a job can become dead?</q>
+    <q>If a worker crashes in the middle of a job, how does another worker pick the job up again?</q>
+    <q>Which file would you change to make recurring jobs survive a restart, and what would you need to store?</q>
+    <q>What does the 'jobs_ready' index cover, and which function relies on it?</q>
+  </questions>
+</case>

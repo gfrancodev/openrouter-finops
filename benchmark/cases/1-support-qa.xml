@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<case id="support-qa" title="Support Q&amp;A over a long manual" label="FICTIONAL: made-up product manual">
+  <system>You answer support questions about the Tideline OR-2 using only the handbook below. Answer in one short sentence.</system>
+  <context><![CDATA[
+TIDELINE OR-2 FIELD INTERCOM
+Operator and care handbook
+Fictional product. Tideline Instruments and the OR-2 Field Intercom do not exist.
+This handbook is a made-up fixture for a cost benchmark. Do not treat any part number,
+safety claim, frequency, or warranty term as real advice.
+
+The OR-2 is a short-range voice intercom for two to eight people working outdoors.
+It is not a licensed radio, not a telephone, and not a safety-of-life device.
+Read this handbook before the first charge. Keep it with the kit.
+
+1. What this kit is for
+
+The OR-2 is meant for a work party that needs to talk across a field, a trail, a
+quarry bench, or a warehouse floor when shouting is not enough and a phone signal
+is not reliable. A typical kit is one base pouch and four handsets. The base pouch
+holds the spare battery, the charge brick, the coil cable, the rain hoods, and the
+laminated channel card.
+
+Each handset has a speaker, a microphone, a push-to-talk bar, a volume wheel, a
+channel dial marked 1 to 8, a charge port under a rubber flap, and a clip for a
+belt or harness. The units talk to each other on one of eight named channels.
+Channel 1 is the default work channel. Channel 8 is reserved for a short emergency
+call inside the party. It is not a public emergency service and it does not reach
+a dispatcher, a hospital, or the police.
+
+Range on open ground is about 800 metres with a clear line of sight. Trees, hills,
+metal sheds and wet weather cut that figure. If you cannot see the other person,
+do not assume they can hear you. Walk closer or send a runner. The OR-2 is a
+convenience, not a rescue device.
+
+The official name on the nameplate is "Tideline OR-2 Field Intercom". The short
+name on invoices is "OR-2". There is no OR-1 in this line and no OR-3 at the date
+of this handbook. Accessories listed in section 12 are the only parts this
+handbook covers.
+
+2. What is in the box
+
+A sealed retail carton, if you bought a full kit, contains:
+
+- Four OR-2 handsets, each with a belt clip already fitted
+- One charge brick, marked Tideline TB-20, 5 volt, 3 amp
+- One four-way coil cable that charges four handsets at once
+- Four spare ear rings (the rubber ring around the earpiece)
+- Four rain hoods, clear, that roll over the top of the handset
+- One spare battery pack, type OR-B90, in a marked sleeve
+- One laminated channel card, English on the front, a blank grid on the back
+- This handbook
+- A one-page quick start, also marked fictional for this benchmark
+
+If any of these is missing, stop and check the packing list in the lid. Do not
+mix parts from another brand. The charge port is a Tideline "T-round" connector,
+not USB-C and not a barrel jack. A USB cable will not fit and must not be forced.
+
+A single-handset spare carton contains one handset, one rain hood, one ear ring,
+and a short note that points back to this handbook. It does not include a charge
+brick. Use the brick from the kit.
+
+Serial numbers are printed under the clip. Write them on the channel card the day
+you open the carton. The warranty (section 14) asks for those numbers.
+
+3. Safety
+
+Treat the OR-2 as electrical equipment you carry in weather.
+
+Do not use it as the only way to call for help. It does not reach public
+emergency services. If someone is hurt, use a real telephone or a licensed radio
+and follow your site's own emergency plan.
+
+Do not use it near blasting caps, unshielded explosives, or a posted radio-silent
+zone. If a site sign says "no radios", leave the handsets in the vehicle.
+
+Do not charge a handset or a spare battery in a wet bag, on a flammable surface,
+or inside a closed vehicle in strong sun. Charge on a hard, dry, shaded surface,
+and stay with the brick until the lights show a full charge.
+
+Do not open the case. There are no user-serviceable parts inside. A cracked case,
+a swollen battery, a hot smell, or a port that will not sit flush means the unit
+is out of service. Bag it, label it "do not charge", and see section 14.
+
+Keep the rain hood on when it is raining, misty, or dusty. The hood is a cover,
+not a licence to dunk the unit. The OR-2 is weather-resistant, not waterproof.
+Do not use it in a boat bilge, a stream crossing above the knee, or a wash-down
+bay.
+
+Volume can be high. Start the wheel at the midpoint. Do not put the speaker
+against an ear and then raise the volume. Hearing damage is permanent.
+
+Children must not play with the kit. Small parts (ear rings, hood toggles, clip
+screws) can come off.
+
+The battery pack uses a lithium cell group. Do not put a damaged pack in checked
+or cabin luggage without checking the carrier's own rules. This handbook does not
+speak for any airline.
+
+4. First charge and daily charge
+
+A new kit arrives with a partial charge, enough to test the buttons, not enough
+for a full day. Charge every handset and the spare pack before the first shift.
+
+1. Put the brick on a dry table. Plug it into a mains socket with the country
+   adaptor your electrician has already approved. The brick's green idle light
+   should come on.
+2. Open the rubber flap on each handset. Push the T-round end of the coil cable
+   in until it clicks. Do not twist.
+3. The handset shows a slow amber pulse while it charges and a steady green light
+   when it is full. A new, empty pack takes about 2 hours and 15 minutes at room
+   temperature. A warm pack from a vehicle cab can take longer. A pack that is
+   already half full may finish in under an hour.
+4. The spare OR-B90 pack charges in the same coil cable: there is a dummy sleeve
+   in the pouch that takes the fourth plug. That sleeve is not a handset and has
+   no speaker.
+5. When all lights are green, unplug the cable, press the flap shut until it sits
+   flat, and coil the cable loosely. Do not wrap it tight around the brick.
+
+A full charge at 18 degrees Celsius is rated for about 14 hours of mixed use
+(listening most of the time, talking now and then). Cold weather cuts that
+figure. Below 0 degrees Celsius, plan on 8 to 10 hours and keep a spare pack in
+an inside pocket, not in an outer bag.
+
+Do not leave a handset on the brick overnight as a habit. The brick stops the
+main charge when the light turns green, but heat still builds if the room is
+hot. Morning charge before the shift is the better habit.
+
+If a light stays red, or never comes on, see the error list in section 10. Do not
+keep a red-light unit on the brick.
+
+5. Daily use
+
+Clip the handset on the side of the belt or the shoulder strap, microphone toward
+the mouth, speaker toward the ear, cable-free. Do not clip it to a wet waistband
+so the port flap sits in a fold of cloth.
+
+Switch on by holding the lower side button for two seconds. You will hear a short
+double click and the channel number spoken once ("channel one", and so on).
+Switch off the same way. If you forget, the unit turns itself off after 12 hours
+idle, or after 30 hours even if it still hears traffic, to protect the pack.
+
+Set the channel dial to the number the party agreed that morning. The click must
+sit in the detent. A half-click between two numbers mutes transmit. All handsets
+in one talk group must use the same channel. There is no roam, no scan, and no
+automatic join.
+
+Hold the push-to-talk bar, wait a beat, then speak across the microphone, not
+into it. Let go when you have finished. The other units will not hear you until
+you press the bar, and you will not hear them while you hold it. Keep calls short.
+Say the name of the person you want, then the message, then "over" if your site
+likes that habit. The OR-2 does not require "over"; it is a courtesy.
+
+Volume is the wheel on the left. The first half of the travel is for a quiet
+store or an office walk. The second half is for wind and machines. If you still
+cannot hear, move, do not only turn the wheel.
+
+The channel card in the pouch is for writing who is on which channel that day.
+Wipe it and rewrite it. Do not trust yesterday's card.
+
+6. Channels
+
+The eight channels are pre-set and cannot be renamed in the handset. You may
+write local names on the card only.
+
+- Channel 1, "Yard": default work talk for the main party.
+- Channel 2, "East": a second party on the same site.
+- Channel 3, "West": a third party, or a split of the main party.
+- Channel 4, "Gate": often used by the person who meets deliveries.
+- Channel 5, "Plant": often used near noisy machines, at a higher volume.
+- Channel 6, "Spare A": keep free unless the supervisor opens it.
+- Channel 7, "Spare B": keep free unless the supervisor opens it.
+- Channel 8, "Help": reserved for a short emergency call inside the party.
+
+Channel 8 is the one this handbook treats as reserved. Use it for a real problem
+in the party (an injury, a missing person, a fire you can already see, a vehicle
+in a ditch). Say where you are, what happened, and what you need. Then go back to
+your work channel if you can still talk, or stay on 8 if you cannot. Channel 8
+does not reach a public emergency service. Someone in the party still has to make
+that call on a telephone.
+
+Do not use channel 8 for banter, lunch orders, or a private chat. If a site has
+its own radio plan, that plan wins over the names above. The numbers stay the
+same; only the written names on the card change.
+
+The units on one channel hear everyone else on that channel in range. There is
+no private whisper mode and no encryption. Do not discuss passwords, medical
+detail, or anything you would not shout across the yard.
+
+7. Pairing a new handset with the kit
+
+Handsets in a sealed kit already share a kit key. They will talk on the channels
+above as soon as they are charged and set to the same number. You only "pair"
+when you add a spare handset bought later, or when a unit was wiped after a
+repair.
+
+1. Charge the new handset fully. Leave the old kit on and on channel 1, close
+   together on a table, within one metre of the new unit.
+2. On the new handset only, hold the push-to-talk bar and the lower side button
+   together for six seconds, until you hear "pair".
+3. The new unit looks for a kit already on the table. After a few seconds you
+   should hear "paired" and the same double click as a normal power-on.
+4. Set the new unit to channel 1 and do a short talk test with each of the older
+   units. If any older unit does not reply, move them closer and try the talk
+   test again before you assume a fault.
+5. Write the new serial number on the channel card.
+
+If you hear "pair failed", wait a minute and try once more. After two failures,
+stop. A third attempt in a hurry often leaves the new unit on a fresh kit key of
+its own, so it will not hear the others. See section 14 rather than repeating the
+steps. There is no PIN and no app. Pairing is only this button hold, and only at
+short range on purpose.
+
+8. Battery pack OR-B90
+
+The pack slides out of the base of the handset after you press the small grey
+latch. Do not pry it with a screwdriver. A tight pack usually means grit in the
+latch; rinse the latch with a drop of clean water, dry it, and try again.
+
+A fresh pack is marked with a month and year. Use the oldest full pack first.
+Store spares at about half charge, in a cool dry cupboard, not in a freezer and
+not in a closed car. Recharge a stored spare every three months so it does not
+sit empty.
+
+Swap a pack in the field by turning the handset off, pressing the latch, sliding
+the old pack into the marked sleeve, and sliding the warm spare in until it
+clicks. Turn the handset on and confirm the channel, because a pack swap can
+reset a half-click on the dial.
+
+Do not mix a swollen, dented, or wet pack with good packs in the same pouch. A
+swollen pack must not be charged. See section 14.
+
+The pack is the only user-replaceable part that carries power. The handset has
+no second inner battery. When the pack is out, the clock in the unit is lost and
+the next power-on will speak the channel but will not remember volume. Set the
+volume again.
+
+A spoken "battery low" warning means you have about 40 minutes of mixed use left
+at room temperature, less in the cold. Finish the job or swap the pack; do not
+keep talking through the warning as a habit.
+
+9. Weather, dirt and care
+
+Wipe the case with a damp cloth at the end of the day. Do not use solvents,
+degreasers, or a pressure washer. The speaker cloth and the microphone grille
+collect dust and pollen. Once a week, or sooner in a quarry or a barn, brush the
+grille lightly with a dry, soft brush. Do not poke it with a pick or a pencil.
+
+If the unit is dropped in mud, rinse the case with clean water with the flap
+shut, dry it, and let it stand open-side down for an hour before you charge it.
+If it was dropped in salt water, rinse it with fresh water the same way and then
+treat it as out of service until it has been checked. Salt in the port is a
+common reason for a later red charge light.
+
+The rain hood should be on whenever the sky is not clearly dry. Roll it on from
+the top so the opening sits below the push-to-talk bar. A hood that covers the
+bar will make you press twice as hard and will wear the hood.
+
+Operating temperature is minus 10 to plus 45 degrees Celsius for use, and 0 to
+plus 35 degrees Celsius for charging. Outside those figures, wait. A handset
+left on a dashboard in summer can be too hot to charge even when the air outside
+is fine. A handset used with gloves in deep cold will still work, but the pack
+will fade sooner; keep the spare pack inside your coat.
+
+Do not store the kit in a damp shed over a season. A cupboard in a dry office or
+a house is better. Take the packs out if you will not use the kit for more than
+a month, and follow the half-charge storage note in section 8.
+
+The clip screw can loosen. Check it on a Monday habit. A lost clip is a lost
+handset in tall grass. Spare screws are in the accessory list, not in the box.
+
+10. Error lights and spoken codes
+
+The handset speaks a short code and shows a light when something is wrong. Write
+the code down before you power-cycle the unit; the speech plays once.
+
+- E1, one short red blink: the channel dial is between detents. Move it to a
+  firm number and the code clears.
+- E2, two red blinks: the microphone thinks it is stuck on. Let go of the bar,
+  shake out a pebble, and try again. If it stays on, the bar may be bent.
+- E3, three red blinks: the unit can hear the rest of the kit but cannot send.
+  Check the pack, try a spare, and check that you are not in a radio-silent zone
+  that your site has posted for another reason. E3 is also common with a half
+  seated pack.
+- E4, four red blinks and the spoken words "error four, charge fault": the pack
+  or the port refused a charge. Unplug. Do not retry on the same brick for half
+  an hour. If it happens again, take that pack out of service. E4 is the code
+  most often tied to a wet port or a tired pack.
+- E5, a long red light: the case is too hot or too cold for charge or for use.
+  Move it into the shade or inside a coat and wait. Do not put it on a radiator.
+- E6, amber and red by turns: the kit key is missing or the unit is unpaired.
+  See section 7. Do not keep a lone unpaired unit in a working party; it will
+  seem to switch on and still hear nothing useful.
+- E7, spoken only, no distinct light: the firmware failed a self-check at start.
+  Power off, wait ten seconds, power on once. If E7 returns, the unit is out of
+  service.
+
+A silent handset with no light at all usually means an empty pack or a pack that
+is not clicked in. Try a known-good spare before you assume the handset is dead.
+
+There is no E8 in this handbook. If a unit says a code you cannot find here, treat
+it as out of service and write the exact words it spoke.
+
+11. Troubleshooting on site
+
+"I can hear them, they cannot hear me." Check the dial detent, the pack click,
+and whether you are holding the bar for a beat before you speak. Then swap the
+pack. Then try a known-good handset on the same channel at one metre. If the
+good handset works and the first one does not, bag the first one and go on with
+the spare. Do not field-strip it.
+
+"No one hears anyone." Confirm every dial is on the same number, not a mix of 1
+and 2. Confirm every unit is on and not still in pairing. Walk into the open
+and try again. A shipping container, a stand of wet trees, or a hill between
+two people will do this. The fix is to move, not to raise the volume.
+
+"It beeps and dies after a minute." That is almost always a pack at the end of
+its life or a pack that was stored empty. Try the spare. If the spare does the
+same, charge both on a dry table and watch for E4.
+
+"The volume wheel does nothing." Dirt under the wheel is common. Brush it. If
+the wheel spins without a change in sound, the unit is out of service; volume
+is not a field repair.
+
+"It smells hot on the brick." Unplug everything. Let the brick and the packs
+cool. A hot smell is a stop condition, not a wait-and-see. See section 14.
+
+"Two kits on the same site hear each other." That can happen if a spare was
+paired to the wrong pouch, or if two parties chose the same channel in range of
+each other. Change one party to another channel and write it on both cards. Do
+not try to "un-hear" the other kit with a setting; there is no mute-by-kit.
+
+12. Accessories and spare parts
+
+The following parts are the only ones this handbook names. Names and part
+numbers are fictional, like the rest of this document.
+
+- OR-B90 battery pack, the standard pack
+- OR-B90C battery pack, the same size, sold as a "cold" pack with a slightly
+  better fade curve below 0 degrees Celsius; it still must be charged indoors
+- TB-20 charge brick, 5 volt, 3 amp
+- TC-4 four-way coil cable
+- TC-1 single cable, for a lone spare handset
+- RH-2 rain hood, clear, pack of four
+- ER-2 ear rings, pack of eight
+- CL-2 belt clip, with two screws
+- SC-2 clip screws, pack of ten
+- PC-2 pouch, the base pouch that holds the brick and the spare pack
+- CC-2 laminated channel card, pack of five
+
+There is no head-set jack, no throat microphone, and no vehicle mount in this
+line. If a seller offers those under the OR-2 name, they are not part of this
+handbook and are not covered by the warranty in section 14.
+
+Do not use a third-party pack in the OR-2, even if it slides in. The latch and
+the charge curve are particular to OR-B90 and OR-B90C. A wrong pack is a common
+path to E4 and to a swollen cell.
+
+13. Specifications (for reference, still fictional)
+
+These figures describe the fictional OR-2 as this handbook uses it. They are
+here so a question about the kit has an answer in the same document. They are
+not a lab certificate.
+
+- Handset mass, with pack: 188 grams
+- Handset size: 128 millimetres by 62 millimetres by 28 millimetres, plus clip
+- Pack type: OR-B90, lithium cell group, marked on the sleeve
+- Rated talk time, mixed use, 18 degrees Celsius: about 14 hours
+- Charge time, empty pack, 18 degrees Celsius: about 2 hours and 15 minutes
+- Charge input: Tideline T-round, 5 volt, from a TB-20 brick only
+- Channels: 8, fixed, as listed in section 6
+- Stated open-ground range: about 800 metres, line of sight
+- Weather: weather-resistant with the flap shut and the hood on; not waterproof
+- Operating temperature, use: minus 10 to plus 45 degrees Celsius
+- Operating temperature, charge: 0 to plus 35 degrees Celsius
+- Idle power-off: 12 hours with no traffic
+- Hard power-off: 30 hours, even with traffic, to protect the pack
+- Kit size, full carton: four handsets and the pouch contents in section 2
+
+Firmware in a new unit is spoken at the first power-on as a short build number
+("build four two"). This handbook does not describe a user firmware update.
+There is no desktop tool and no phone app. If a repair desk loads a newer
+build, they should write the number on the channel card.
+
+14. Warranty, repair and contact
+
+The fictional warranty on a new OR-2 handset and on an OR-B90 pack is 24 months
+from the date on the invoice, against defects in materials and workmanship, when
+the unit is used as this handbook describes. The rain hood, the ear rings, the
+clip, the pouch and the cards are treated as wear items and are not on that
+24-month term. A wear item that arrives broken in a new carton can be replaced;
+one that wears out in use is a spare-part purchase.
+
+The warranty does not cover a cracked case from a drop, a port full of salt, a
+pack that was stored empty for a season, water inside a flap that was left open,
+or any unit that has been opened. It does not cover loss.
+
+To ask for a repair or a replacement battery, contact the fictional desk:
+
+Tideline Instruments, Service desk (fictional)
+Harbour Shed 4, North Quay, Port Merrow
+post@tideline-or2.example
+Quote the serial number under the clip, the invoice date, and the error code if
+you have one. For a replacement battery, say whether you want OR-B90 or OR-B90C
+and how many. Do not post a swollen pack in ordinary mail; ask the desk how they
+want it sent.
+
+There is no 24-hour hotline in this handbook. The desk is a postal and email
+desk. If you need help on the day, use your own supervisor and your own site
+plan, not this address.
+
+A repaired unit comes back with its old serial number and, if the board was
+changed, a small "R" mark next to that number. Write the return date on the
+channel card. The remaining warranty is the remainder of the original 24 months,
+or 90 days from the return, whichever is longer. That is the rule this fictional
+handbook uses; a real product would have its own terms.
+
+End of the Tideline OR-2 handbook. The product, the company, the address, the email and the
+part numbers are fictional. They exist only so a long, stable document can sit at the front
+of a prompt while the questions change.
+
+]]></context>
+  <questions>
+    <q>What is the warranty period on a new handset?</q>
+    <q>Which channel is reserved for an emergency call inside the party?</q>
+    <q>How long does a full charge take from empty at room temperature?</q>
+    <q>What does error code E4 mean?</q>
+    <q>What is in the box of a full kit?</q>
+    <q>Who do I contact for a replacement battery, and what should I quote?</q>
+  </questions>
+</case>

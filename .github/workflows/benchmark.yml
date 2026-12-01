@@ -1,0 +1,84 @@
+name: benchmark
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "benchmark/**"
+      - "!benchmark/results/**"
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      max_cost:
+        description: "Stop before spending more than this many USD"
+        default: "5"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python compiles
+        run: python -m py_compile benchmark/benchmark.py benchmark/report.py
+      - name: Cases are well-formed XML and models.json is valid JSON
+        run: |
+          python - <<'PY'
+          import glob, json, xml.etree.ElementTree as ET
+          for path in sorted(glob.glob("benchmark/cases/*.xml")):
+              ET.parse(path)
+              print("ok", path)
+          json.load(open("benchmark/models.json"))
+          text = open("README.md").read()
+          assert "<!-- BENCHMARK:START -->" in text and "<!-- BENCHMARK:END -->" in text, "README markers missing"
+          print("ok models.json and README markers")
+          PY
+
+  benchmark:
+    # Not on pull requests: a PR must never spend money or use the secret.
+    if: github.event_name != 'pull_request'
+    needs: lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # One run at a time. A running benchmark is never cancelled, the next one waits.
+    concurrency:
+      group: benchmark
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the benchmark (costs money, capped)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MAX_COST: ${{ inputs.max_cost || '5' }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::Add the repository secret OPENROUTER_API_KEY first."
+            exit 1
+          fi
+          case "$MAX_COST" in
+            ''|*[!0-9.]*) echo "::error::max_cost must be a number"; exit 1;;
+          esac
+          python benchmark/benchmark.py --yes --max-cost "$MAX_COST"
+      - name: Commit README and results
+        run: |
+          git config user.name "benchmark-bot"
+          git config user.email "benchmark-bot@users.noreply.github.com"
+          git add README.md benchmark/results
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "chore(benchmark): update results [skip ci]"
+          git pull --rebase
+          git push
