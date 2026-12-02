@@ -1,0 +1,16 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Workflow",
+      "description": "Find what makes an OpenRouter bill bigger than it should be, price it with live data, simulate the savings, and apply a fix only after approval.",
+      "skills": [
+        "openrouter-finops-audit",
+        "openrouter-finops-pricing",
+        "openrouter-finops-simulate",
+        "openrouter-finops-apply"
+      ]
+    }
+  ]
+}
