@@ -1,0 +1,427 @@
+{
+  "status": "complete",
+  "run_at": "2026-12-02 00:02 UTC (UTC+0000)",
+  "models_fetched_at": "2026-12-01 23:55:02 +0000",
+  "max_cost_usd": 5.0,
+  "spent_usd": 3.31335904,
+  "aborted": null,
+  "models": [
+    {
+      "vendor": "anthropic",
+      "id": "anthropic/claude-fable-5.2",
+      "pricing": {
+        "prompt": "0.000008",
+        "completion": "0.00004",
+        "input_cache_read": "0.0000002",
+        "input_cache_write": "0.00001"
+      },
+      "reasoning_effort": "low",
+      "max_tokens": 1500,
+      "order": [
+        "anthropic",
+        "azure"
+      ]
+    },
+    {
+      "vendor": "openai",
+      "id": "openai/gpt-6.2-astra",
+      "pricing": {
+        "prompt": "0.000008",
+        "completion": "0.00004",
+        "input_cache_read": "0.0000004",
+        "input_cache_write": "0.00001"
+      },
+      "reasoning_effort": "low",
+      "max_tokens": 1500,
+      "order": [
+        "openai",
+        "amazon-bedrock"
+      ]
+    },
+    {
+      "vendor": "google",
+      "id": "google/gemini-4-neon",
+      "pricing": {
+        "prompt": "0.000003",
+        "completion": "0.000015",
+        "input_cache_read": "0.00000015",
+        "input_cache_write": "0.0000000833333333333333"
+      },
+      "reasoning_effort": "low",
+      "max_tokens": 1500,
+      "order": [
+        "google-ai-studio",
+        "google-vertex"
+      ]
+    },
+    {
+      "vendor": "deepseek",
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "pricing": {
+        "prompt": "0.000000111",
+        "completion": "0.0000043",
+        "input_cache_read": "0.000000097",
+        "input_cache_write": null
+      },
+      "reasoning_effort": "none",
+      "max_tokens": 120,
+      "order": [
+        "deepseek",
+        "alibaba"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "support-qa",
+      "title": "Support Q&A over a long manual",
+      "questions": 6,
+      "avg_prompt_tokens": 6031
+    },
+    {
+      "id": "agent-tools",
+      "title": "Agent with a large stable tool list",
+      "questions": 6,
+      "avg_prompt_tokens": 4703
+    },
+    {
+      "id": "codebase-followups",
+      "title": "Long codebase context with follow-up questions",
+      "questions": 6,
+      "avg_prompt_tokens": 5755
+    }
+  ],
+  "rows": [
+    {
+      "vendor": "anthropic",
+      "model": "anthropic/claude-fable-5.2",
+      "case": "support-qa",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 45937,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.38245599999999996
+    },
+    {
+      "vendor": "anthropic",
+      "model": "anthropic/claude-fable-5.2",
+      "case": "support-qa",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 46033,
+      "cached_tokens": 38125,
+      "cache_write_tokens": 7625,
+      "cost_usd": 0.101139
+    },
+    {
+      "vendor": "openai",
+      "model": "openai/gpt-6.2-astra",
+      "case": "support-qa",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 32300,
+      "cached_tokens": 0,
+      "cache_write_tokens": 32282,
+      "cost_usd": 0.331564
+    },
+    {
+      "vendor": "openai",
+      "model": "openai/gpt-6.2-astra",
+      "case": "support-qa",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 32360,
+      "cached_tokens": 26760,
+      "cache_write_tokens": 5582,
+      "cost_usd": 0.07538800000000001
+    },
+    {
+      "vendor": "google",
+      "model": "google/gemini-4-neon",
+      "case": "support-qa",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 33812,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.121716
+    },
+    {
+      "vendor": "google",
+      "model": "google/gemini-4-neon",
+      "case": "support-qa",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 33902,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.121896
+    },
+    {
+      "vendor": "deepseek",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "case": "support-qa",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 32685,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.02193444
+    },
+    {
+      "vendor": "deepseek",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "case": "support-qa",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 32751,
+      "cached_tokens": 26880,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.0048246
+    },
+    {
+      "vendor": "anthropic",
+      "model": "anthropic/claude-fable-5.2",
+      "case": "agent-tools",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 39594,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.344552
+    },
+    {
+      "vendor": "anthropic",
+      "model": "anthropic/claude-fable-5.2",
+      "case": "agent-tools",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 39690,
+      "cached_tokens": 32370,
+      "cache_write_tokens": 6474,
+      "cost_usd": 0.11162199999999999
+    },
+    {
+      "vendor": "openai",
+      "model": "openai/gpt-6.2-astra",
+      "case": "agent-tools",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 18584,
+      "cached_tokens": 0,
+      "cache_write_tokens": 18566,
+      "cost_usd": 0.19176400000000002
+    },
+    {
+      "vendor": "openai",
+      "model": "openai/gpt-6.2-astra",
+      "case": "agent-tools",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 18644,
+      "cached_tokens": 15245,
+      "cache_write_tokens": 3381,
+      "cost_usd": 0.046012
+    },
+    {
+      "vendor": "google",
+      "model": "google/gemini-4-neon",
+      "case": "agent-tools",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 27136,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.096363
+    },
+    {
+      "vendor": "google",
+      "model": "google/gemini-4-neon",
+      "case": "agent-tools",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 27226,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.096813
+    },
+    {
+      "vendor": "deepseek",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "case": "agent-tools",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 27551,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.01903902
+    },
+    {
+      "vendor": "deepseek",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "case": "agent-tools",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 27617,
+      "cached_tokens": 22400,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.00479138
+    },
+    {
+      "vendor": "anthropic",
+      "model": "anthropic/claude-fable-5.2",
+      "case": "codebase-followups",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 45641,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.42480799999999996
+    },
+    {
+      "vendor": "anthropic",
+      "model": "anthropic/claude-fable-5.2",
+      "case": "codebase-followups",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 45737,
+      "cached_tokens": 37815,
+      "cache_write_tokens": 7563,
+      "cost_usd": 0.14146499999999998
+    },
+    {
+      "vendor": "openai",
+      "model": "openai/gpt-6.2-astra",
+      "case": "codebase-followups",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 28270,
+      "cached_tokens": 0,
+      "cache_write_tokens": 28252,
+      "cost_usd": 0.29826400000000003
+    },
+    {
+      "vendor": "openai",
+      "model": "openai/gpt-6.2-astra",
+      "case": "codebase-followups",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 28330,
+      "cached_tokens": 23350,
+      "cache_write_tokens": 4962,
+      "cost_usd": 0.07406399999999999
+    },
+    {
+      "vendor": "google",
+      "model": "google/gemini-4-neon",
+      "case": "codebase-followups",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 33755,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.13956
+    },
+    {
+      "vendor": "google",
+      "model": "google/gemini-4-neon",
+      "case": "codebase-followups",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 33845,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.13761
+    },
+    {
+      "vendor": "deepseek",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "case": "codebase-followups",
+      "config": "default",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 30461,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.02071014
+    },
+    {
+      "vendor": "deepseek",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "case": "codebase-followups",
+      "config": "best",
+      "calls": 6,
+      "ok_calls": 6,
+      "input_tokens": 30527,
+      "cached_tokens": 24960,
+      "cache_write_tokens": 0,
+      "cost_usd": 0.0050034599999999995
+    }
+  ],
+  "provider_rows": [
+    {
+      "provider": "Anthropic",
+      "model": "anthropic/claude-fable-5.2",
+      "default_calls": 18,
+      "best_calls": 18,
+      "default_avg": 0.06398977777777776,
+      "best_avg": 0.019679222222222223
+    },
+    {
+      "provider": "DeepSeek",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "default_calls": 18,
+      "best_calls": 18,
+      "default_avg": 0.0034268666666666665,
+      "best_avg": 0.0008121911111111112
+    },
+    {
+      "provider": "Google",
+      "model": "google/gemini-4-neon",
+      "default_calls": 0,
+      "best_calls": 18,
+      "default_avg": null,
+      "best_avg": 0.019795500000000004
+    },
+    {
+      "provider": "Google AI Studio",
+      "model": "google/gemini-4-neon",
+      "default_calls": 18,
+      "best_calls": 0,
+      "default_avg": 0.019868833333333332,
+      "best_avg": null
+    },
+    {
+      "provider": "OpenAI",
+      "model": "openai/gpt-6.2-astra",
+      "default_calls": 18,
+      "best_calls": 18,
+      "default_avg": 0.045644000000000004,
+      "best_avg": 0.010859111111111113
+    }
+  ],
+  "errors": []
+}
